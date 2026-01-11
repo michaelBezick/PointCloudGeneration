@@ -254,6 +254,15 @@ def basis_pca(P: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
     _, R = _eigh_sorted(C)
     return c, R
 
+
+def basis_pca_normalized(P: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+    mean = np.mean(P)
+    std = np.std(P)
+    P = (P - mean) / std
+
+    return basis_pca(P)
+
+
 def basis_mcd(P: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
     """
     Minimum Covariance Determinant (requires sklearn).
@@ -366,6 +375,7 @@ def basis_huber_scatter(P: np.ndarray, center: Optional[np.ndarray] = None,
 
 ESTIMATORS: Dict[str, Callable[..., Tuple[np.ndarray, np.ndarray]]] = {
     "pca": basis_pca,
+    "pca_normalized": basis_pca_normalized,
     "mcd": basis_mcd,
     "signcov": basis_signcov,
     "tyler": basis_tyler,
