@@ -256,11 +256,13 @@ def basis_pca(P: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
 
 
 def basis_pca_normalized(P: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
-    mean = np.mean(P)
-    std = np.std(P)
+    mean = np.mean(P, axis=0)
+    std = np.std(P, axis=0)
     P = (P - mean) / std
 
-    return basis_pca(P)
+    c, R = basis_pca(P)
+
+    return mean, R 
 
 
 def basis_mcd(P: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
